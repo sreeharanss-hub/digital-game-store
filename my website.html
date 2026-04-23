@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameZone - Order Your Favorite Games</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Monoton&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0f0f0f;
+    color:white;
+    font-family:'Orbitron',sans-serif;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:#111;
+    position:relative;
+    z-index:1000;
+}
+
+.logo{
+    font-family:'Monoton',cursive;
+    font-size:32px;
+    color:#e816f0;
+}
+
+nav a{
+    color:rgb(210,37,167);
+    text-decoration:none;
+    margin-left:25px;
+}
+
+nav a:hover{
+    color:#3b11e3;
+}
+
+/* DROPDOWN FIXED */
+
+.contact-dropdown{
+    position:relative;
+    display:inline-block;
+    margin-left:25px;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    background:#1a1a1a;
+    top:100%;
+    left:0;
+    min-width:150px;
+    border-radius:8px;
+    overflow:hidden;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:10px 15px;
+    color:#dd0f9f;
+    text-decoration:none;
+}
+
+.dropdown-content a:hover{
+    background:#dd0f9f;
+    color:black;
+}
+
+.contact-dropdown:hover .dropdown-content{
+    display:block;
+}
+
+/* CAROUSEL */
+
+.carousel{
+    position:relative;
+    height:40vh;
+    overflow:hidden;
+}
+
+.carousel input{
+    display:none;
+}
+
+.slides{
+    display:flex;
+    height:100%;
+    transition:0.6s;
+}
+
+.slide{
+    flex:0 0 100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+.slide::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(rgba(0,0,0,0.7),rgba(179,8,222,0.6));
+}
+
+.slide-content{
+    position:relative;
+    z-index:2;
+}
+
+.slide-content h2{
+    font-family:'Monoton';
+    color:#dd0f9f;
+}
+
+/* IMAGES */
+
+.s1{ background:url("https://images.unsplash.com/photo-1542751371-adc38448a05e") center/cover; }
+.s2{ background:url("https://images.unsplash.com/photo-1605902711622-cfb43c4437d1") center/cover; }
+.s3{ background:url("https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf") center/cover; }
+
+/* SLIDE MOVE */
+
+#slide1:checked ~ .slides { transform:translateX(0); }
+#slide2:checked ~ .slides { transform:translateX(-100%); }
+#slide3:checked ~ .slides { transform:translateX(-200%); }
+
+/* ARROWS */
+
+.arrows label{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:30px;
+    color:white;
+    background:rgba(0,0,0,0.5);
+    padding:8px 14px;
+    cursor:pointer;
+    border-radius:50%;
+    display:none;
+    z-index:10;
+}
+
+.arrows .prev{ left:15px; }
+.arrows .next{ right:15px; }
+
+.arrows label:hover{
+    background:#dd0f9f;
+    color:black;
+}
+
+#slide1:checked ~ .arrows .s1,
+#slide2:checked ~ .arrows .s2,
+#slide3:checked ~ .arrows .s3{
+    display:block;
+}
+
+/* HERO */
+
+.hero{
+    height:55vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero h1{
+    font-family:'Monoton';
+    font-size:60px;
+    color:#dd0f9f;
+}
+
+.hero button{
+    padding:15px 60px;
+    background:#dd0f9f;
+    border:none;
+    margin-top:20px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    padding:20px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PLAYFINE</div>
+    <nav>
+        <a href="form.html">Register</a>
+        <a href="login.html">Login</a>
+        <div class="contact-dropdown">
+            <a href="#">Categories</a>
+            <div class="dropdown-content">
+                <a href="action.html">Action</a>
+                <a href="adventure.html">Adventure</a>
+                <a href="simulation.html">Simulation</a>
+                <a href="racing.html">Racing</a>
+                <a href="strategy.html">Strategy</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<section class="carousel">
+
+<input type="radio" name="slider" id="slide1" checked>
+<input type="radio" name="slider" id="slide2">
+<input type="radio" name="slider" id="slide3">
+
+<div class="slides">
+    <div class="slide s1"><div class="slide-content"><h2>ACTION GAMES</h2></div></div>
+    <div class="slide s2"><div class="slide-content"><h2>RACING GAMES</h2></div></div>
+    <div class="slide s3"><div class="slide-content"><h2>STRATEGY GAMES</h2></div></div>
+</div>
+  
+<div class="arrows">
+    <label for="slide3" class="prev s1">❮</label>
+    <label for="slide2" class="next s1">❯</label>
+
+    <label for="slide1" class="prev s2">❮</label>
+    <label for="slide3" class="next s2">❯</label>
+
+    <label for="slide2" class="prev s3">❮</label>
+    <label for="slide1" class="next s3">❯</label>
+</div>
+
+</section>
+
+<section class="hero">
+    <h1>GAMES ALLTIME!</h1>
+    <a href="purchase.html">
+        <button> BUY </button>
+    </a>
+</section>
+
+<footer>
+    <p>© 2026 PLAYFINE</p>
+</footer>
+
+</body>
+</html>

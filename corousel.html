@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaming Carousel</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f0f1a;
+}
+
+.carousel {
+  position: relative;
+  max-width: 100%;
+  height: 500px;
+  overflow: hidden;
+}
+
+.slides {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.slide {
+  width: 100%;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.slide img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  filter: brightness(60%);
+}
+
+.slide-content {
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  transform: translateY(-50%);
+  color: #fff;
+}
+
+.slide-content h1 {
+  font-size: 50px;
+  margin: 0;
+  color: #00f7ff;
+  text-shadow: 0 0 15px #00f7ff;
+}
+
+.slide-content p {
+  font-size: 18px;
+  margin: 15px 0;
+}
+
+.slide-content button {
+  padding: 12px 25px;
+  background: #ff0077;
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+  box-shadow: 0 0 15px #ff0077;
+  transition: 0.3s;
+}
+
+.slide-content button:hover {
+  background: #ff3399;
+}
+
+/* Navigation Buttons */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #00f7ff;
+  border: 2px solid #00f7ff;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+.nav-btn:hover {
+  background: #00f7ff;
+  color: #000;
+}
+
+/* Responsive */
+@media(max-width: 768px){
+  .carousel { height: 350px; }
+  .slide img { height: 350px; }
+  .slide-content h1 { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="carousel">
+  <div class="slides" id="slides">
+
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e" alt="Game 1">
+      <div class="slide-content">
+        <h1>Cyber Arena</h1>
+        <p>Enter the futuristic battle zone</p>
+        <button>Play Now</button>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1605902711622-cfb43c44367e" alt="Game 2">
+      <div class="slide-content">
+        <h1>War Legends</h1>
+        <p>Fight like a true warrior</p>
+        <button>Join Battle</button>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf" alt="Game 3">
+      <div class="slide-content">
+        <h1>Racing Storm</h1>
+        <p>Speed beyond limits</p>
+        <button>Start Race</button>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="nav-btn prev" onclick="moveSlide(-1)">❮</button>
+  <button class="nav-btn next" onclick="moveSlide(1)">❯</button>
+</div>
+
+<script>
+let index = 0;
+const slides = document.getElementById("slides");
+const totalSlides = document.querySelectorAll(".slide").length;
+
+function moveSlide(direction) {
+  index += direction;
+  if (index < 0) index = totalSlides - 1;
+  if (index >= totalSlides) index = 0;
+  slides.style.transform = `translateX(-${index * 100}%)`;
+}
+
+// Auto Slide
+setInterval(() => {
+  moveSlide(1);
+}, 4000);
+</script>
+
+</body>
+</html>
